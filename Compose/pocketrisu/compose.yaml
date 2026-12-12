@@ -5,6 +5,7 @@ services:
     image: ghcr.io/pocketrisu/pocketrisu:latest
     container_name: local-pocketrisu
     restart: "always"
+    command: ["sh", "-c", "node /app/webview-scroll.cjs || echo 'Using original UI'; exec pnpm runserver"]
     networks:
       - default
       - local-ai-network
@@ -12,6 +13,7 @@ services:
       - "127.0.0.1:6001:6001"
     volumes:
       - risuai-save:/app/save
+      - ./webview-scroll.cjs:/app/webview-scroll.cjs:ro
     stop_grace_period: 30s
 
 volumes:
