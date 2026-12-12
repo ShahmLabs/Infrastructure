@@ -1,0 +1,23 @@
+name: pocketrisu
+
+services:
+  pocketrisu:
+    image: ghcr.io/pocketrisu/pocketrisu:latest
+    container_name: local-pocketrisu
+    restart: "always"
+    networks:
+      - default
+      - local-ai-network
+    ports:
+      - "127.0.0.1:6001:6001"
+    volumes:
+      - risuai-save:/app/save
+    stop_grace_period: 30s
+
+volumes:
+  risuai-save:
+
+networks:
+  local-ai-network:
+    external: true
+    name: local-ai-network
