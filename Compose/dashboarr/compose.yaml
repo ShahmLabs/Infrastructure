@@ -5,6 +5,7 @@ services:
     restart: unless-stopped
     environment:
       NODE_ENV: production
+      CONFIG_ENCRYPTION_KEY: ${CONFIG_ENCRYPTION_KEY:?Missing Dashboarr encryption key}
       NODE_EXTRA_CA_CERTS: /certs/lab.pem
       PUBLIC_URL: https://dashboarr.lab.home.arpa
       TRUST_PROXY: "true"
