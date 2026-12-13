@@ -1,0 +1,24 @@
+services:
+  dashboarr-backend:
+    image: ghcr.io/renzobeux/dashboarr-backend@sha256:04c8ce7b7ac215d511f594e0f7ec951ef9e76a3cb5e55bf42f3f139481a262ef
+    container_name: dashboarr-backend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:28897:4000"
+    environment:
+      NODE_ENV: production
+      NODE_EXTRA_CA_CERTS: /certs/lab.pem
+      PUBLIC_URL: https://pc.example.invalid:9445
+      TRUST_PROXY: "true"
+    volumes:
+      - dashboarr-data:/data
+      - C:/Users/LabUser/AppData/Local/mkcert/rootCA.pem:/certs/lab.pem:ro
+    networks:
+      - local-ai-network
+
+volumes:
+  dashboarr-data:
+
+networks:
+  local-ai-network:
+    external: true
