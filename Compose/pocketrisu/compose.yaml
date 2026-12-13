@@ -2,10 +2,10 @@ name: pocketrisu
 
 services:
   pocketrisu:
-    image: ghcr.io/pocketrisu/pocketrisu:latest
+    image: ghcr.io/pocketrisu/pocketrisu@sha256:7709b3f2300ddd17ef79e079aae99117a4efefd08230a3a18879b8e083ed03ee
     container_name: local-pocketrisu
     restart: "always"
-    command: ["sh", "-c", "node /app/webview-scroll.cjs || echo 'Using original UI'; exec pnpm runserver"]
+    command: ["sh", "-c", "node /app/webview-scroll.cjs || echo 'Using original UI'; node /app/scene-memory.cjs && exec pnpm runserver"]
     networks:
       - default
       - local-ai-network
@@ -14,6 +14,7 @@ services:
     volumes:
       - risuai-save:/app/save
       - ./webview-scroll.cjs:/app/webview-scroll.cjs:ro
+      - ./scene-memory.cjs:/app/scene-memory.cjs:ro
     stop_grace_period: 30s
 
 volumes:
