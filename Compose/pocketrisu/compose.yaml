@@ -2,7 +2,7 @@ name: pocketrisu
 
 services:
   pocketrisu:
-    image: ghcr.io/pocketrisu/pocketrisu@sha256:7709b3f2300ddd17ef79e079aae99117a4efefd08230a3a18879b8e083ed03ee
+    image: ghcr.io/pocketrisu/pocketrisu@sha256:8fbceeae3ebf342f918af8917e93ae79071a42095cfb4b226f48f3c63ca6f072
     container_name: local-pocketrisu
     restart: "always"
     command: ["sh", "-c", "node /app/webview-scroll.cjs || echo 'Using original UI'; node /app/scene-memory.cjs && exec pnpm runserver"]

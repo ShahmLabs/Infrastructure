@@ -38,7 +38,7 @@ const entry = html.match(/src="(\/assets\/index-[\w-]+\.js)"/)?.[1];
 if (!entry && html.includes('src="/assets/reading-')) return;
 if (!entry) throw Error('PocketRisu entry not found');
 const source = fs.readFileSync('dist' + entry, 'utf8');
-const effect = 'v=0,y=null;Nc(()=>{n();let e=h();m();let r=a();if(r===y&&t.messages.length>v)';
+const effect = 'v=0,y=null;Zc(()=>{n();let e=h();m();let r=a();if(r===y&&t.messages.length>v)';
 if (source.split(effect).length !== 2 || !source.includes('c=t.currentCharacter.chats?.[t.currentCharacter.chatPage]'))
     throw Error('Unknown PocketRisu Chats build, keeping upstream client');
 
@@ -46,7 +46,7 @@ const patched = source.replace(effect, () => `v=0,y=null;
 const webView = /Android/.test(navigator.userAgent) && /; wv\\)/.test(navigator.userAgent);
 let wasStreaming = false;
 ${keepReading}
-Nc(()=>{n();let e=h();
+Zc(()=>{n();let e=h();
 if (webView) {
     const character = t.currentCharacter;
     const streaming = !!character.chats?.[character.chatPage]?.isStreaming;
