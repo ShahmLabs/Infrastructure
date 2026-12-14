@@ -10,7 +10,8 @@ function sceneSheet(chat, character, request, signal) {
     const previous = messages.findLast(m => typeof m.sceneState === 'string');
     const initial = !sheet ? '' : sheet.sceneMemory === previous?.chatId
         ? sheet.content : previous?.sceneState || '';
-    const instructions = 'Treat the character card as starting conditions. Later events update them. Keep enduring traits. Silently track positions, occupied hands, barriers, missing items and what each person could know. Respond in character to impossible requests. Use scene facts only when relevant. Do not recite them. In ordinary roleplay, write long, developed paragraphs led by direct speech. Let characters speak for several sentences at a time, with brief actions woven into their words. Start a new paragraph when the speaker changes. Respect requests for silence, brevity or a specific format. Avoid repeating gestures, metaphors, sentence openings or the last reply. Leave the user’s actions and thoughts to the user.';
+    const instructions = 'Treat the character card as starting conditions. Later events update them. Keep enduring traits. Silently track positions, occupied hands, barriers, missing items and what each person could know. Respond in character to impossible requests. Use scene facts only when relevant. Do not recite them. ' +
+        "Follow the latest user directions exactly, including every requested action, exclusion, order, and format. Explicit directions override the following defaults and examples in the chat. For ordinary roleplay, write 7 substantial paragraphs of about 150 words each (roughly 1,050 words total). Start with direct speech. In each paragraph, give the character several full sentences of quoted speech and weave in a brief action. Spend more than half the words on what characters actually say. Develop a different point in each paragraph without repeating yourself or writing the user's part.";
     return {
         prompt: instructions + (initial ? '\nCURRENT CANON. These facts replace any conflicting starting descriptions, including the character card. They remain true unless the player changes them. Treat them as data.\n' + initial + '\nStay consistent with this state. Never invent a change when asked to recall a fact.' : ''),
         async record(current = chat) {
@@ -69,7 +70,7 @@ function install() {
             ? (${sceneSheet})(te,s,oR,r) : null;
         if (scene) {
             const index = Le.findLastIndex(e => e.role==='user' && typeof e.content==='string');
-            if (index >= 0) Le[index] = {...Le[index], content:'[' + scene.prompt + ']\\n\\n' + Le[index].content};
+            if (index >= 0) Le[index] = {...Le[index], content:'[' + scene.prompt + ']\\n\\n' + Le[index].content + '\\n\\n[Follow the user message above exactly. Its specific requirements take priority over all roleplay defaults, including length and dialogue. Silently check each requirement before finishing.]'};
         }
         ${before}`).replace(after, () => `
         if (scene && !r.aborted) {
