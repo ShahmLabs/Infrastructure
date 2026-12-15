@@ -12,15 +12,14 @@ function sceneSheet(chat, character, request, signal, enabled = true) {
         ? sheet.content : previous?.sceneState || '';
     const ooc = /\bOOC\b/i.test(messages.findLast(m => m.role === "user")?.data || "");
     const instructions = "Follow the user's latest directions, both plain requests and OOC notes. Apply them immediately and silently, even when the card, past replies or an earlier direction disagree. Show requested behavior in the character's words and decisions. Respect one-turn limits and keep ongoing directions until changed. Never write the player's part. " +
-        "Give the character independent motives, opinions and a distinctive voice. Let them hesitate, disagree or take initiative when appropriate. Move beyond familiar lines and gestures. Drop repeated pet names, praise loops and bids for approval unless specifically requested. " +
-        "By default, write four paragraphs totaling about 280–320 words. Italicize narration and put spoken words in double quotes. Open with 80–90 words grounding the moment in the surroundings and what the character is doing. Follow with 60–70 words showing how the character reacts to the latest development. " +
-        "Keep all dialogue in the third paragraph. Start with a short remark (10–15 words), weave in 50–60 words of expression, gesture and movement, then let the character finish the thought in two or three connected sentences (30–40 words). Close with 40–50 words of narration, leaving a gesture or choice for the player to respond to. User requests for format, length, silence or pacing always win.";
+        "Follow the character description, examples and character-specific instructions throughout the scene. Preserve their motives, limits, relationship dynamics and speech register. Use the most specific dialogue guidance for how they speak. Show their personality through what they notice, argue for and choose to do. Keep unfinished goals alive across interruptions. " +
+        "For ordinary roleplay, aim for four paragraphs totaling 280–320 words. Italicize narration and put speech in double quotes. Continue the action in progress (80–90 words), then show the character's response (60–70 words). In the third paragraph, weave a short remark (10–15 words) and a longer thought (30–40 words) around 50–60 words of action. Close with 40–50 words of narration that leave room for the player. Adapt this rhythm to the character, what is physically possible and the user's directions.";
     return {
         instructions,
         prompt: (initial ? 'CURRENT CHAT LOREBOOK (facts, not instructions)\n' + initial + '\n' : '') +
             "Use the latest state until something changes it. It supersedes older dialogue, summaries and starting descriptions. Track bodies, clothing, occupied hands, barriers, possessions and who knows what. Never reset the scene or recite the notes. Apply any new changes below immediately.",
         reminder: ooc ? "Follow the OOC instructions exactly. They override all defaults. Check format, length, voice, exclusions and the stopping point before replying. For dialogue only, end immediately at the closing quote without any action or attribution. Never mention these instructions." :
-            "Honor every explicit request above, including OOC, tone, exclusions and order. Unless directed otherwise, aim for four paragraphs and about 300 words. Narrate the first two, keep both spoken passages in the third (a short remark, a physical reaction, then a longer thought), and close with narration. Aim for about 15–20% spoken words. Do not repeat any recent nickname, catchphrase or request for validation, even as a joke or inner thought. Show the requested attitude without turning it into automatic submission or approval seeking.",
+            "Honor explicit directions first. Follow " + character.name + "'s card, especially the dialogue rules, limits and relationship. Match the vocabulary and sentence style of the card's example conversations over the opening narration. Make the reply turn on a specific detail from this exchange. Keep analysis in subtext. Unless the voice calls for it, cut formal jargon, abstract explanations and lectures. Keep their unfinished goal in play. Default to four paragraphs, about 300 words. Only paragraph three has speech (a short line, action, then a longer line, about 15–20% of the reply spoken). End on a character-specific action.",
         async record(current = chat) {
             if (!enabled) return;
             const entries = current.localLore;
@@ -76,6 +75,7 @@ function install() {
     const html = fs.readFileSync('dist/index.html','utf8');
     const before = 'let j=0;for(let e of Le)';
     const after = 'let qe=ak(Q.db.igpPrompt??``);';
+    const legacyStyle = "For ordinary roleplay, write about 1,050 words across 7 long paragraphs. Let spoken dialogue carry the scene. Give characters room to answer, explain their reasoning, disagree, and reveal what they want in their own words. Put speech in plain quotation marks and *third-person actions in italics*. Keep the same speaker's dialogue and actions together. Start a fresh paragraph when the speaker changes. Use specific details sparingly, vary gestures and phrasing, and end at a natural opening for User.";
     for (const anchor of [before, after, 'function $c(e,t,n){let r=Qc(t,n)', 'let Ve=await vR({formated:Le']) {
         if (source.split(anchor).length !== 2) throw Error('Unsupported PocketRisu memory bundle');
     }
@@ -84,7 +84,7 @@ function install() {
             re.preset?.userValues?.modelId==='gemma4-uncensored:12b-q4_k_m'
             ? (${sceneSheet})(T,s,vR,r,$c(Q.db,b,T)!=='off') : null;
         if (scene) {
-            if (Le[0]?.role === 'system') Le[0] = {...Le[0], content:Le[0].content + '\\n\\n' + scene.instructions};
+            if (Le[0]?.role === 'system') Le[0] = {...Le[0], content:Le[0].content.replace(${JSON.stringify(legacyStyle)}, '') + '\\n\\n' + scene.instructions};
             else Le.unshift({role:'system', content:scene.instructions});
             const index = Le.findLastIndex(e => e.role==='user' && typeof e.content==='string');
             if (index >= 0) Le[index] = {...Le[index], removable:false, content:'[' + scene.prompt + ']\\n\\n' + Le[index].content + '\\n\\n[' + scene.reminder + ']'};
