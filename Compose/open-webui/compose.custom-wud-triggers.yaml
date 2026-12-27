@@ -1,0 +1,11 @@
+services:
+  open-webui:
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "curl --silent --fail http://localhost:$${PORT:-8080}/health | jq -ne 'input.status == true' || exit 1"
+    mem_limit: 2048m
+    memswap_limit: 4096m
+    labels:
+      'wud.trigger.docker.autoupdate.enabled': 'true'
+      'wud.trigger.docker.manual.enabled': 'false'

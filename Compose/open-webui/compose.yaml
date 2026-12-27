@@ -1,0 +1,31 @@
+name: local-webui
+
+services:
+  open-webui:
+    labels:
+      wud.trigger.dockercompose.webui.enabled: "true"
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: local-open-webui
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:3000:8080"
+
+    environment:
+      OLLAMA_BASE_URL: http://local-ollama:11434
+      WEBUI_SECRET_KEY: ${WEBUI_SECRET_KEY}
+
+    command: ["python", "-B", "/app/local-compaction/apply.py", "bash", "start.sh"]
+    volumes:
+      - D:/Docker/Volumes/open-webui:/app/backend/data
+      - D:/AI/Models/OpenWebUI/Embedding:/app/backend/data/cache/embedding/models
+      - D:/AI/Models/OpenWebUI/Whisper:/app/backend/data/cache/whisper/models
+      - D:/Docker/Compose/open-webui/compaction-patch:/app/local-compaction:ro
+
+    networks:
+      - ai-network
+
+networks:
+  ai-network:
+    external: true
+    name: homelab-network

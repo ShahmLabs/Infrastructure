@@ -1,0 +1,7 @@
+services:
+  wud:
+    environment:
+      TZ: Asia/Amman
+      WUD_WATCHER_LOCAL_CRON: "0 0 4,16 * * *"
+      WUD_WATCHER_LOCAL_WATCHATSTART: "false"
+      WUD_WATCHER_LOCAL_JITTER: "1000"

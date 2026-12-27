@@ -1,0 +1,23 @@
+{
+  "services": {
+    "wud": {
+      "environment": {
+        "WUD_TRIGGER_DOCKER_TEST_PRELOAD": "false",
+        "WUD_TRIGGER_DOCKER_MANUAL_ROLLBACK": "true",
+        "WUD_TRIGGER_DOCKER_MANUAL_PRELOAD": "false",
+        "WUD_TRIGGER_DOCKER_TEST_INCLUDEBYDEFAULT": "true",
+        "WUD_TRIGGER_DOCKER_TEST_DRYRUN": "true",
+        "WUD_TRIGGER_DOCKER_MANUAL_AUTO": "false",
+        "WUD_TRIGGER_DOCKER_TEST_PRUNE": "false",
+        "WUD_TRIGGER_DOCKER_TEST_AUTO": "false",
+        "WUD_TRIGGER_DOCKER_MANUAL_ROLLBACKINTERVAL": "10000",
+        "WUD_TRIGGER_DOCKER_MANUAL_PRUNE": "false",
+        "WUD_TRIGGER_DOCKER_MANUAL_DRYRUN": "false",
+        "WUD_TRIGGER_DOCKER_TEST_SELFUPDATE": "false",
+        "WUD_TRIGGER_DOCKER_MANUAL_INCLUDEBYDEFAULT": "true",
+        "WUD_TRIGGER_DOCKER_MANUAL_SELFUPDATE": "false",
+        "WUD_TRIGGER_DOCKER_MANUAL_ROLLBACKWINDOW": "300000"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+services:
+  uptime-kuma:
+    mem_limit: 512m
+    memswap_limit: 1152m
+    environment:
+      NODE_EXTRA_CA_CERTS: "/app/data/certs/Shahm-RootCA.pem"
+      UPTIME_KUMA_PORT: "4301"
+    ports: !override
+      - "127.0.0.1:4301:4301"
+

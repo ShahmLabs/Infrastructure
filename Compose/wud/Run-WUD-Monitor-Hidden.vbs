@@ -1,0 +1,3 @@
+Set shell = CreateObject("WScript.Shell")
+rc = shell.Run("""C:\Program Files\Python313\pythonw.exe"" -I -S -B -c ""import sys,subprocess as s;sys.exit(s.call(sys.argv[1:],creationflags=s.CREATE_NO_WINDOW))"" " & """C:\Program Files\PowerShell\7\pwsh.exe"" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ""D:\Docker\Compose\wud\Monitor-WUD-ScheduledScans.ps1""", 0, True)
+WScript.Quit rc

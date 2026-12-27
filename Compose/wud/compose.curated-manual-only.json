@@ -1,0 +1,10 @@
+{
+  "services": {
+    "wud": {
+      "environment": {
+        "WUD_TRIGGER_DOCKER_MANUAL_AUTO": "false",
+        "WUD_TRIGGER_DOCKER_AUTOUPDATE_AUTO": "false"
+      }
+    }
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "name": "unowned-services",
+  "services": {
+    "audiobookshelf": {
+      "container_name": "local-audiobookshelf",
+      "image": "local/audiobookshelf-healthcheck:20261118-221655",
+      "restart": "unless-stopped",
+      "environment": {
+        "TZ": "Asia/Amman",
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "NODE_VERSION": "24.22.3",
+        "YARN_VERSION": "1.22.22",
+        "PORT": "80",
+        "NODE_ENV": "production",
+        "CONFIG_PATH": "/config",
+        "METADATA_PATH": "/metadata",
+        "SOURCE": "docker",
+        "NUSQLITE3_DIR": "/usr/local/lib/nusqlite3",
+        "NUSQLITE3_PATH": "/usr/local/lib/nusqlite3/libnusqlite3.so"
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "F:\\Media\\Final\\Audiobooks",
+          "target": "/audiobooks",
+          "read_only": true
+        },
+        {
+          "type": "bind",
+          "source": "D:\\Docker\\Volumes\\audiobookshelf\\config",
+          "target": "/config",
+          "read_only": false
+        },
+        {
+          "type": "bind",
+          "source": "D:\\Docker\\Volumes\\audiobookshelf\\metadata",
+          "target": "/metadata",
+          "read_only": false
+        },
+        {
+          "type": "bind",
+          "source": "F:\\Media\\Final\\Podcasts",
+          "target": "/podcasts",
+          "read_only": false
+        }
+      ],
+      "ports": [
+        {
+          "target": 80,
+          "published": "9436",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ],
+      "networks": {
+        "homelab-network": {}
+      },
+      "working_dir": "/app",
+      "entrypoint": [
+        "tini",
+        "--"
+      ],
+      "command": [
+        "node",
+        "dist-server/index.js"
+      ],
+      "logging": {
+        "driver": "local"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "wget --quiet --timeout=8 -O /dev/null http://127.0.0.1:80/ || exit 1"
+        ],
+        "interval": "60000000000ns",
+        "timeout": "10000000000ns",
+        "start_period": "90000000000ns",
+        "retries": 3
+      },
+      "mem_limit": "256m",
+      "memswap_limit": "768m"
+    },
+    "sonarr": {
+      "container_name": "local-sonarr",
+      "image": "local/sonarr-healthcheck:20261118-221637",
+      "restart": "unless-stopped",
+      "environment": {
+        "TZ": "Asia/Amman",
+        "PUID": "1000",
+        "PGID": "1000",
+        "PATH": "/lsiopy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PS1": "$(whoami)@$(hostname):$(pwd)\\$ ",
+        "HOME": "/root",
+        "TERM": "xterm",
+        "S6_CMD_WAIT_FOR_SERVICES_MAXTIME": "0",
+        "S6_VERBOSITY": "1",
+        "S6_STAGE2_HOOK": "/docker-mods",
+        "VIRTUAL_ENV": "/lsiopy",
+        "LSIO_FIRST_PARTY": "true",
+        "XDG_CONFIG_HOME": "/config/xdg",
+        "SONARR_CHANNEL": "v4-stable",
+        "SONARR_BRANCH": "main",
+        "COMPlus_EnableDiagnostics": "0",
+        "PGGSSENCMODE": "disable",
+        "TMPDIR": "/run/sonarr-temp"
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\Docker\\Volumes\\sonarr",
+          "target": "/config",
+          "read_only": false
+        },
+        {
+          "type": "bind",
+          "source": "F:\\Media",
+          "target": "/data",
+          "read_only": false
+        }
+      ],
+      "ports": [
+        {
+          "target": 8989,
+          "published": "8989",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ],
+      "networks": {
+        "homelab-network": {}
+      },
+      "working_dir": "/",
+      "entrypoint": [
+        "/init"
+      ],
+      "logging": {
+        "driver": "local"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "curl --silent --show-error --fail --max-time 8 http://127.0.0.1:8989/ >/dev/null || exit 1"
+        ],
+        "interval": "60000000000ns",
+        "timeout": "10000000000ns",
+        "start_period": "90000000000ns",
+        "retries": 3
+      },
+      "mem_limit": "640m",
+      "memswap_limit": "896m"
+    },
+    "radarr": {
+      "container_name": "local-radarr",
+      "image": "local/radarr-healthcheck:20261118-221618",
+      "restart": "unless-stopped",
+      "environment": {
+        "TZ": "Asia/Amman",
+        "PUID": "1000",
+        "PGID": "1000",
+        "PATH": "/lsiopy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PS1": "$(whoami)@$(hostname):$(pwd)\\$ ",
+        "HOME": "/root",
+        "TERM": "xterm",
+        "S6_CMD_WAIT_FOR_SERVICES_MAXTIME": "0",
+        "S6_VERBOSITY": "1",
+        "S6_STAGE2_HOOK": "/docker-mods",
+        "VIRTUAL_ENV": "/lsiopy",
+        "LSIO_FIRST_PARTY": "true",
+        "XDG_CONFIG_HOME": "/config/xdg",
+        "COMPlus_EnableDiagnostics": "0",
+        "PGGSSENCMODE": "disable",
+        "TMPDIR": "/run/radarr-temp"
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\Docker\\Volumes\\radarr",
+          "target": "/config",
+          "read_only": false
+        },
+        {
+          "type": "bind",
+          "source": "F:\\Media",
+          "target": "/data",
+          "read_only": false
+        }
+      ],
+      "ports": [
+        {
+          "target": 7878,
+          "published": "7878",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ],
+      "networks": {
+        "homelab-network": {}
+      },
+      "working_dir": "/",
+      "entrypoint": [
+        "/init"
+      ],
+      "logging": {
+        "driver": "local"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "curl --silent --show-error --fail --max-time 8 http://127.0.0.1:7878/ >/dev/null || exit 1"
+        ],
+        "interval": "60000000000ns",
+        "timeout": "10000000000ns",
+        "start_period": "90000000000ns",
+        "retries": 3
+      },
+      "mem_limit": "384m",
+      "memswap_limit": "896m"
+    },
+    "lidarr": {
+      "container_name": "local-lidarr",
+      "image": "local/lidarr-healthcheck:20261118-221503",
+      "restart": "unless-stopped",
+      "environment": {
+        "TZ": "Asia/Amman",
+        "PUID": "1000",
+        "PGID": "1000",
+        "PATH": "/lsiopy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PS1": "$(whoami)@$(hostname):$(pwd)\\$ ",
+        "HOME": "/root",
+        "TERM": "xterm",
+        "S6_CMD_WAIT_FOR_SERVICES_MAXTIME": "0",
+        "S6_VERBOSITY": "1",
+        "S6_STAGE2_HOOK": "/docker-mods",
+        "VIRTUAL_ENV": "/lsiopy",
+        "LSIO_FIRST_PARTY": "true",
+        "XDG_CONFIG_HOME": "/config/xdg",
+        "COMPlus_EnableDiagnostics": "0",
+        "PGGSSENCMODE": "disable",
+        "TMPDIR": "/run/lidarr-temp"
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\Docker\\Volumes\\lidarr",
+          "target": "/config",
+          "read_only": false
+        },
+        {
+          "type": "bind",
+          "source": "F:\\Media",
+          "target": "/data",
+          "read_only": false
+        },
+        {
+          "type": "bind",
+          "source": "F:\\Media\\Final\\Music",
+          "target": "/music",
+          "read_only": false
+        }
+      ],
+      "ports": [
+        {
+          "target": 8686,
+          "published": "9435",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ],
+      "networks": {
+        "homelab-network": {}
+      },
+      "working_dir": "/",
+      "entrypoint": [
+        "/init"
+      ],
+      "logging": {
+        "driver": "local"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "curl --silent --show-error --fail --max-time 8 http://127.0.0.1:8686/ >/dev/null || exit 1"
+        ],
+        "interval": "60000000000ns",
+        "timeout": "10000000000ns",
+        "start_period": "90000000000ns",
+        "retries": 3
+      },
+      "mem_limit": "384m",
+      "memswap_limit": "896m"
+    },
+    "prowlarr": {
+      "container_name": "local-prowlarr",
+      "image": "local/prowlarr-healthcheck:20261118-220817",
+      "restart": "unless-stopped",
+      "environment": {
+        "TZ": "Asia/Amman",
+        "PUID": "1000",
+        "PGID": "1000",
+        "PATH": "/lsiopy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PS1": "$(whoami)@$(hostname):$(pwd)\\$ ",
+        "HOME": "/root",
+        "TERM": "xterm",
+        "S6_CMD_WAIT_FOR_SERVICES_MAXTIME": "0",
+        "S6_VERBOSITY": "1",
+        "S6_STAGE2_HOOK": "/docker-mods",
+        "VIRTUAL_ENV": "/lsiopy",
+        "LSIO_FIRST_PARTY": "true",
+        "XDG_CONFIG_HOME": "/config/xdg",
+        "COMPlus_EnableDiagnostics": "0",
+        "PGGSSENCMODE": "disable",
+        "TMPDIR": "/run/prowlarr-temp"
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\Docker\\Volumes\\prowlarr",
+          "target": "/config",
+          "read_only": false
+        }
+      ],
+      "ports": [
+        {
+          "target": 9696,
+          "published": "9696",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ],
+      "networks": {
+        "homelab-network": {}
+      },
+      "working_dir": "/",
+      "entrypoint": [
+        "/init"
+      ],
+      "logging": {
+        "driver": "local"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "curl --silent --show-error --fail --max-time 8 http://127.0.0.1:9696/ >/dev/null || exit 1"
+        ],
+        "interval": "60000000000ns",
+        "timeout": "10000000000ns",
+        "start_period": "90000000000ns",
+        "retries": 3
+      },
+      "mem_limit": "512m",
+      "memswap_limit": "1024m"
+    },
+    "kavita": {
+      "container_name": "kavita",
+      "image": "ghcr.io/kareadita/kavita:latest",
+      "restart": "unless-stopped",
+      "environment": {
+        "TZ": "Asia/Amman",
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "DEBIAN_FRONTEND": "noninteractive",
+        "DOTNET_RUNNING_IN_CONTAINER": "true"
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "F:\\Media\\Final\\Books",
+          "target": "/books",
+          "read_only": true
+        },
+        {
+          "type": "bind",
+          "source": "F:\\Media\\Final\\Comics",
+          "target": "/comics",
+          "read_only": true
+        },
+        {
+          "type": "bind",
+          "source": "F:\\Media\\Final\\Manga",
+          "target": "/manga",
+          "read_only": true
+        },
+        {
+          "type": "bind",
+          "source": "D:\\Docker\\Volumes\\kavita",
+          "target": "/kavita/config",
+          "read_only": false
+        }
+      ],
+      "ports": [
+        {
+          "target": 5000,
+          "published": "9437",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ],
+      "networks": {
+        "homelab-network": {
+          "aliases": [
+            "local-kavita"
+          ]
+        }
+      },
+      "working_dir": "/kavita",
+      "entrypoint": [
+        "/bin/bash"
+      ],
+      "command": [
+        "/entrypoint.sh"
+      ],
+      "logging": {
+        "driver": "local"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "curl -fsS http://localhost:5000/api/health || exit 1"
+        ],
+        "interval": "30000000000ns",
+        "timeout": "15000000000ns",
+        "start_period": "30000000000ns",
+        "retries": 3
+      },
+      "mem_limit": "512m",
+      "memswap_limit": "1024m"
+    },
+    "seerr": {
+      "container_name": "seerr",
+      "image": "ghcr.io/seerr-team/seerr:latest",
+      "restart": "unless-stopped",
+      "environment": {
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "NODE_VERSION": "22.23.5",
+        "YARN_VERSION": "1.22.22",
+        "NODE_ENV": "production",
+        "COMMIT_TAG": "18a90b4ed962cc56abc9087e305da5c18a3c7275",
+        "TZ": "Asia/Amman",
+        "LOG_LEVEL": "info",
+        "PORT": "5055"
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "local-seerr-data",
+          "target": "/app/config",
+          "read_only": false
+        }
+      ],
+      "ports": [
+        {
+          "target": 5055,
+          "published": "9535",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ],
+      "networks": {
+        "homelab-network": {
+          "aliases": [
+            "local-seerr",
+            "seerr"
+          ]
+        }
+      },
+      "user": "node:node",
+      "working_dir": "/app",
+      "entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "command": [
+        "npm",
+        "start"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges"
+      ],
+      "logging": {
+        "driver": "local"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/settings/public || exit 1"
+        ],
+        "interval": "15000000000ns",
+        "timeout": "3000000000ns",
+        "start_period": "20000000000ns",
+        "retries": 3
+      },
+      "mem_limit": "512m",
+      "memswap_limit": "1024m"
+    }
+  },
+  "networks": {
+    "homelab-network": {
+      "external": true,
+      "name": "homelab-network"
+    }
+  },
+  "volumes": {
+    "local-seerr-data": {
+      "external": true,
+      "name": "local-seerr-data"
+    }
+  }
+}

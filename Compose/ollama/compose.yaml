@@ -1,0 +1,161 @@
+{
+  "name": "local-ai",
+  "networks": {
+    "homelab-network": {
+      "name": "homelab-network",
+      "ipam": {},
+      "external": true
+    },
+    "awac-private": {
+      "name": "awac-ollama-private",
+      "internal": true
+    }
+  },
+  "services": {
+    "ollama": {
+      "restart": "unless-stopped",
+      "container_name": "ollama",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "LLAMA_ARG_REASONING_EFFORT": "low",
+        "LLAMA_ARG_THINK_BUDGET": "8192",
+        "LLAMA_ARG_THINK_BUDGET_MESSAGE": "Time to stop thinking. Give the final answer or make the tool call now.",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KEEP_ALIVE": "-1",
+        "OLLAMA_KV_CACHE_TYPE": "f16",
+        "OLLAMA_MAX_LOADED_MODELS": "2",
+        "OLLAMA_NUM_PARALLEL": "1",
+        "LLAMA_ARG_CACHE_RAM": "2048"
+      },
+      "gpus": [
+        {
+          "count": -1
+        }
+      ],
+      "image": "sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5",
+      "networks": {
+        "awac-private": {
+          "aliases": [
+            "awac-backend"
+          ]
+        }
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:/Docker/Volumes/ollama",
+          "target": "/root/.ollama",
+          "bind": {}
+        },
+        {
+          "type": "volume",
+          "source": "ollama-native-models-v1",
+          "target": "/root/.ollama/models",
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "ollama",
+          "list"
+        ],
+        "timeout": "10s",
+        "interval": "30s",
+        "retries": 5
+      },
+      "labels": {
+        "wud.trigger.docker.enabled": "false",
+        "wud.trigger.dockercompose.enabled": "false",
+        "wud.trigger.docker.manual.enabled": "false",
+        "wud.trigger.docker.autoupdate.enabled": "false",
+        "wud.trigger.dockercompose.webui.enabled": "false",
+        "wud.trigger.command.managedupdate.enabled": "false"
+      },
+      "pull_policy": "never"
+    },
+    "awac-gateway": {
+      "image": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "pull_policy": "never",
+      "container_name": "awac-gateway",
+      "restart": "unless-stopped",
+      "command": [
+        "python",
+        "/awac/production_gateway.py"
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:/Docker/Maintenance/AWAC-Docker-20261129-022252-666/runtime",
+          "target": "/awac",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "D:/Docker/Maintenance/AWAC-Docker-20261129-022252-666/key.bin",
+          "target": "/run/awac-key",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 11434,
+          "published": "11434",
+          "protocol": "tcp"
+        },
+        {
+          "target": 11435,
+          "published": "11435",
+          "host_ip": "127.0.0.1",
+          "protocol": "tcp"
+        }
+      ],
+      "networks": {
+        "awac-private": {},
+        "homelab-network": {
+          "aliases": [
+            "ollama",
+            "local-ollama"
+          ]
+        }
+      },
+      "labels": {
+        "wud.watch": "false",
+        "wud.trigger.docker.enabled": "false",
+        "wud.trigger.dockercompose.enabled": "false",
+        "wud.trigger.docker.manual.enabled": "false",
+        "wud.trigger.docker.autoupdate.enabled": "false",
+        "wud.trigger.dockercompose.webui.enabled": "false",
+        "wud.trigger.command.managedupdate.enabled": "false"
+      },
+      "read_only": true,
+      "tmpfs": [
+        "/tmp"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ]
+    }
+  },
+  "volumes": {
+    "ollama-native-models-v1": {
+      "name": "ollama-native-models-v1",
+      "external": true
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "services": {
+    "wud": {
+      "volumes": [
+        "D:/Docker/Compose/open-webui:/wud-webui"
+      ],
+      "environment": {
+        "WUD_TRIGGER_DOCKERCOMPOSE_WEBUI_ROLLBACKWINDOW": "300000",
+        "WUD_TRIGGER_DOCKERCOMPOSE_WEBUI_PRUNE": "false",
+        "WUD_WATCHER_LOCAL_CRON": "0 0 4 * * *",
+        "TZ": "Asia/Amman",
+        "WUD_TRIGGER_DOCKERCOMPOSE_WEBUI_ROLLBACK": "true",
+        "WUD_TRIGGER_DOCKERCOMPOSE_WEBUI_FILE": "/wud-webui/compose.yaml",
+        "WUD_TRIGGER_DOCKERCOMPOSE_WEBUI_BACKUP": "true",
+        "WUD_TRIGGER_DOCKERCOMPOSE_WEBUI_SELFUPDATE": "false",
+        "WUD_TRIGGER_DOCKERCOMPOSE_WEBUI_INCLUDEBYDEFAULT": "false",
+        "WUD_WATCHER_LOCAL_WATCHDIGESTDEFAULT": "true",
+        "WUD_TRIGGER_DOCKERCOMPOSE_WEBUI_AUTO": "true",
+        "WUD_TRIGGER_DOCKERCOMPOSE_WEBUI_DRYRUN": "false",
+        "WUD_TRIGGER_DOCKERCOMPOSE_WEBUI_ROLLBACKINTERVAL": "10000",
+        "WUD_WATCHER_LOCAL_WATCHEVENTS": "false",
+        "WUD_WATCHER_LOCAL_WATCHATSTART": "false"
+      }
+    }
+  }
+}

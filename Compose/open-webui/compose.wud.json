@@ -1,0 +1,9 @@
+{
+  "services": {
+    "open-webui": {
+      "labels": {
+        "wud.trigger.dockercompose.webui.enabled": "true"
+      }
+    }
+  }
+}

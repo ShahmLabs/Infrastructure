@@ -14,11 +14,11 @@ services:
       - dashboarr-data:/data
       - C:/Users/LabUser/AppData/Local/mkcert/rootCA.pem:/certs/lab.pem:ro
     networks:
-      - local-ai-network
+      - homelab-network
 
 volumes:
   dashboarr-data:
 
 networks:
-  local-ai-network:
+  homelab-network:
     external: true

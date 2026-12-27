@@ -1,0 +1,35 @@
+name: local-proxy
+
+services:
+  nginx-proxy-manager:
+    memswap_limit: 1024m
+    mem_limit: 512m
+    image: jc21/nginx-proxy-manager:2.17.1
+    container_name: local-nginx-proxy-manager
+    restart: unless-stopped
+
+    ports:
+      - "192.0.2.2:80:80"
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:81:81"
+      - "192.0.2.2:443:443"
+      - "127.0.0.1:443:443"
+
+    environment:
+      TZ: Asia/Amman
+
+    volumes:
+      - D:/Docker/Volumes/nginx-proxy-manager/data:/data
+      - D:/Docker/Volumes/nginx-proxy-manager/letsencrypt:/etc/letsencrypt
+
+    networks:
+      - ai-network
+      - artex-network
+
+networks:
+  ai-network:
+    external: true
+    name: homelab-network
+  artex-network:
+    external: true
+    name: artex_default

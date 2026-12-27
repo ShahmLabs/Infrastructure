@@ -1,0 +1,9 @@
+services:
+  wud:
+    networks:
+      - homelab-network
+
+networks:
+  homelab-network:
+    external: true
+    name: homelab-network

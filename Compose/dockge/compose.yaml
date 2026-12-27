@@ -1,0 +1,21 @@
+services:
+  dockge:
+    image: louislam/dockge:1
+    container_name: dockge
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5001:5001"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - dockge-data:/app/data
+      - D:/Docker/DockgeStacks:/run/desktop/mnt/host/d/Docker/DockgeStacks
+    environment:
+      DOCKGE_STACKS_DIR: /run/desktop/mnt/host/d/Docker/DockgeStacks
+    networks: [homelab-network]
+    labels:
+      wud.watch: "true"
+volumes:
+  dockge-data:
+networks:
+  homelab-network:
+    external: true
