@@ -1,0 +1,8 @@
+services:
+  wud:
+    labels:
+      wud.watch: "true"
+      wud.watch.digest: "true"
+      wud.trigger.docker.enabled: "false"
+      wud.trigger.dockercompose.enabled: "false"
+      wud.trigger.docker.manual.enabled: "false"

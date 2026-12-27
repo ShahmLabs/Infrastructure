@@ -1,0 +1,34 @@
+{
+  "services": {
+    "wud": {
+      "environment": {
+        "WUD_TRIGGER_DISCORD_LIFESUCCESS_BOTUSERNAME": "Docker Updates | WUD | PC",
+        "WUD_TRIGGER_DISCORD_LIFEROLLBACK_CARDCOLOR": "16753920",
+        "WUD_TRIGGER_DISCORD_LIFEROLLBACK_EVENTS": "rollback",
+        "WUD_TRIGGER_DISCORD_LIFESUCCESS_EVENTS": "success",
+        "WUD_TRIGGER_DISCORD_LIFEROLLBACK_ONCE": "false",
+        "WUD_TRIGGER_DISCORD_LIFEFAILURE_EVENTS": "failure",
+        "WUD_TRIGGER_DISCORD_LIFEFAILURE_ONCE": "false",
+        "WUD_TRIGGER_DISCORD_LIFEROLLBACK_BOTUSERNAME": "Docker Updates | WUD | PC",
+        "WUD_TRIGGER_DISCORD_LIFESUCCESS_MODE": "simple",
+        "WUD_TRIGGER_DISCORD_LIFEROLLBACK_INCLUDEBYDEFAULT": "true",
+        "WUD_TRIGGER_DISCORD_LIFESUCCESS_AUTO": "true",
+        "WUD_TRIGGER_DISCORD_LIFEFAILURE_AUTO": "true",
+        "WUD_TRIGGER_DISCORD_LIFEFAILURE_BOTUSERNAME": "Docker Updates | WUD | PC",
+        "WUD_TRIGGER_DISCORD_LIFESUCCESS_CARDCOLOR": "3066993",
+        "WUD_TRIGGER_DISCORD_LIFEFAILURE_INCLUDEBYDEFAULT": "true",
+        "WUD_TRIGGER_DISCORD_LIFEROLLBACK_MODE": "simple",
+        "WUD_TRIGGER_DISCORD_LIFEFAILURE_MODE": "simple",
+        "WUD_TRIGGER_DISCORD_LIFEFAILURE_CARDCOLOR": "15158332",
+        "WUD_TRIGGER_DISCORD_LIFEROLLBACK_AUTO": "true",
+        "WUD_TRIGGER_DISCORD_LIFESUCCESS_ONCE": "false",
+        "WUD_TRIGGER_DISCORD_LIFESUCCESS_INCLUDEBYDEFAULT": "true",
+        "WUD_TRIGGER_DISCORD_LIFESUCCESS_SUCCESSTITLE": "Docker Update Successful",
+        "WUD_TRIGGER_DISCORD_LIFESUCCESS_SUCCESSBODY": "@everyone [Shahm's PC Server WUD agent here to Report!]\n\n**$${container.name}** · $${container.updateKind.kind === \"digest\" ? \"Image update\" : \"Version update\"}\n\n$${String.fromCharCode(96) + (container.updateKind.kind === \"digest\" ? String(container.updateKind.localValue).replace(/^sha256:/, \"\").slice(0,12) : container.updateKind.localValue) + String.fromCharCode(96)} → $${String.fromCharCode(96) + (container.updateKind.kind === \"digest\" ? String(container.updateKind.remoteValue).replace(/^sha256:/, \"\").slice(0,12) : container.updateKind.remoteValue) + String.fromCharCode(96)}\n\nImage: $${String.fromCharCode(96) + container.image.name + \":\" + container.image.tag.value + String.fromCharCode(96)}\nWatcher: $${String.fromCharCode(96) + container.watcher + String.fromCharCode(96)}\nStatus: Updated successfully"
+      },
+      "env_file": [
+        "D:/Docker/Compose/wud/lifecycle-webhooks.env"
+      ]
+    }
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "name": "standalone-migration",
+  "services": {
+    "qbittorrent": {
+      "memswap_limit": "768m",
+      "mem_limit": "384m",
+      "container_name": "qbittorrent",
+      "image": "lscr.io/linuxserver/qbittorrent:latest",
+      "restart": "unless-stopped",
+      "networks": {
+        "homelab-network": {
+          "aliases": [
+            "local-qbittorrent",
+            "qbittorrent"
+          ]
+        }
+      },
+      "environment": [
+        "PATH=/lsiopy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PS1=$(whoami)@$(hostname):$(pwd)\\$ ",
+        "HOME=/config",
+        "TERM=xterm",
+        "S6_CMD_WAIT_FOR_SERVICES_MAXTIME=0",
+        "S6_VERBOSITY=1",
+        "S6_STAGE2_HOOK=/docker-mods",
+        "VIRTUAL_ENV=/lsiopy",
+        "LSIO_FIRST_PARTY=true",
+        "XDG_CONFIG_HOME=/config",
+        "XDG_DATA_HOME=/config",
+        "TZ=Asia/Amman",
+        "PUID=1000",
+        "PGID=1000",
+        "WEBUI_PORT=9432",
+        "TORRENTING_PORT=16881"
+      ],
+      "working_dir": "/",
+      "entrypoint": [
+        "/init"
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\Docker\\Volumes\\qbittorrent",
+          "target": "/config",
+          "read_only": false
+        },
+        {
+          "type": "bind",
+          "source": "F:\\Media",
+          "target": "/data",
+          "read_only": false
+        }
+      ],
+      "ports": [
+        {
+          "target": 16881,
+          "published": "16881",
+          "protocol": "tcp"
+        },
+        {
+          "target": 16881,
+          "published": "16881",
+          "protocol": "udp"
+        },
+        {
+          "target": 9432,
+          "published": "9432",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ],
+      "labels": {
+        "build_version": "Linuxserver.io version:- 5.3.0_v2.1.2-ls488 Build-date:- 2026-11-22T14:57:52+00:00",
+        "maintainer": "thespad",
+        "org.opencontainers.image.authors": "linuxserver.io",
+        "org.opencontainers.image.created": "11/22/2026 17:57:52",
+        "org.opencontainers.image.description": "The [Qbittorrent](https://www.qbittorrent.org/) is a bittorrent client programmed in C++ / Qt that uses libtorrent (sometimes called libtorrent-rasterbar) by Arvid Norberg.",
+        "org.opencontainers.image.documentation": "https://docs.linuxserver.io/images/docker-qbittorrent",
+        "org.opencontainers.image.licenses": "GPL-3.0-only",
+        "org.opencontainers.image.ref.name": "1dde54c9d4f2483432e64f1a4bfc2b0b09e2d116",
+        "org.opencontainers.image.revision": "1dde54c9d4f2483432e64f1a4bfc2b0b09e2d116",
+        "org.opencontainers.image.source": "https://github.com/linuxserver/docker-qbittorrent",
+        "org.opencontainers.image.title": "Qbittorrent",
+        "org.opencontainers.image.url": "https://github.com/linuxserver/docker-qbittorrent/packages",
+        "org.opencontainers.image.vendor": "linuxserver.io",
+        "org.opencontainers.image.version": "5.3.0_v2.1.2-ls488"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "curl -fsS http://127.0.0.1:9432/ > /dev/null || exit 1"
+        ],
+        "interval": "30s",
+        "timeout": "10s",
+        "retries": 3,
+        "start_period": "60s"
+      },
+      "ipc": "private",
+      "logging": {
+        "driver": "local"
+      }
+    },
+    "photoprism": {
+      "container_name": "local-photoprism",
+      "image": "sha256:9409cf8e5a6ebcbe3170d14537556cbc20997aaa307096d6eeedbfc5eeef6719",
+      "restart": "unless-stopped",
+      "networks": [
+        "homelab-network"
+      ],
+      "environment": [
+        "PHOTOPRISM_ADMIN_USER=shahm",
+        "PHOTOPRISM_ADMIN_PASSWORD=${PHOTOPRISM_ADMIN_PASSWORD:?required}",
+        "PHOTOPRISM_AUTH_MODE=password",
+        "PHOTOPRISM_DATABASE_DRIVER=mysql",
+        "PHOTOPRISM_DATABASE_SERVER=photoprism-db:3306",
+        "PHOTOPRISM_DATABASE_NAME=photoprism",
+        "PHOTOPRISM_DATABASE_USER=photoprism",
+        "PHOTOPRISM_DATABASE_PASSWORD=${PHOTOPRISM_DATABASE_PASSWORD:?required}",
+        "PHOTOPRISM_READONLY=true",
+        "PHOTOPRISM_SITE_URL=https://photoprism.lab.home.arpa/",
+        "PHOTOPRISM_DISABLE_TLS=true",
+        "PHOTOPRISM_WORKERS=2",
+        "PHOTOPRISM_LOG_LEVEL=info",
+        "TZ=Asia/Amman",
+        "PATH=/usr/local/sbin:/usr/sbin:/sbin:/usr/local/bin:/usr/bin:/bin:/scripts:/opt/photoprism/bin",
+        "DO_NOT_TRACK=true",
+        "GH_TELEMETRY=false",
+        "DISABLE_TELEMETRY=1",
+        "ORT_DISABLE_TELEMETRY=1",
+        "DISABLE_ERROR_REPORTING=1",
+        "DISABLE_FEEDBACK_COMMAND=1",
+        "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1",
+        "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+        "DISABLE_AUTOUPDATER=1",
+        "NO_UPDATE_NOTIFIER=true",
+        "NPM_CONFIG_AUDIT=false",
+        "NPM_CONFIG_FUND=false",
+        "NPM_CONFIG_UPDATE_NOTIFIER=false",
+        "PHOTOPRISM_ARCH=amd64",
+        "PHOTOPRISM_CONTAINER=true",
+        "DOCKER_TAG=261029",
+        "PS1=\\u@261027-resolute-slim:\\w$ ",
+        "LD_LIBRARY_PATH=/usr/local/lib:/usr/lib",
+        "TMPDIR=/tmp",
+        "DEBIAN_FRONTEND=noninteractive",
+        "TF_CPP_MIN_LOG_LEVEL=4",
+        "TF_ENABLE_ONEDNN_OPTS=1",
+        "MALLOC_ARENA_MAX=2",
+        "PROG=photoprism",
+        "S6_KEEP_ENV=0",
+        "S6_VERBOSITY=0",
+        "S6_LOGGING=0",
+        "PHOTOPRISM_ASSETS_PATH=/opt/photoprism/assets",
+        "PHOTOPRISM_IMPORT_PATH=/photoprism/import",
+        "PHOTOPRISM_ORIGINALS_PATH=/photoprism/originals",
+        "PHOTOPRISM_STORAGE_PATH=/photoprism/storage",
+        "PHOTOPRISM_BACKUP_PATH=/photoprism/storage/backups",
+        "PHOTOPRISM_LOG_FILENAME=/photoprism/storage/photoprism.log",
+        "PHOTOPRISM_PID_FILENAME=/photoprism/storage/photoprism.pid",
+        "PHOTOPRISM_DEBUG=false",
+        "PHOTOPRISM_PUBLIC=false",
+        "PHOTOPRISM_UPLOAD_NSFW=true",
+        "PHOTOPRISM_DETECT_NSFW=false",
+        "PHOTOPRISM_EXPERIMENTAL=false",
+        "PHOTOPRISM_HTTP_HOST=0.0.0.0",
+        "PHOTOPRISM_HTTP_PORT=2342",
+        "PHOTOPRISM_DISABLE_CHOWN=false",
+        "PHOTOPRISM_DISABLE_WEBDAV=false",
+        "PHOTOPRISM_DISABLE_SETTINGS=false",
+        "PHOTOPRISM_DISABLE_BACKUPS=false",
+        "PHOTOPRISM_DISABLE_EXIFTOOL=false",
+        "PHOTOPRISM_DISABLE_PLACES=false",
+        "PHOTOPRISM_DISABLE_TENSORFLOW=false",
+        "PHOTOPRISM_DISABLE_FACES=false",
+        "PHOTOPRISM_RAW_PRESETS=false",
+        "PHOTOPRISM_THUMB_SIZE=1920",
+        "PHOTOPRISM_THUMB_SIZE_UNCACHED=7680",
+        "PHOTOPRISM_THUMB_UNCACHED=true",
+        "PHOTOPRISM_AUTO_INDEX=300",
+        "PHOTOPRISM_AUTO_IMPORT=-1",
+        "PHOTOPRISM_INIT=https",
+        "PHOTOPRISM_INDEX_SCHEDULE=@every 15m"
+      ],
+      "working_dir": "/photoprism",
+      "entrypoint": [
+        "/init"
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\Nextcloud\\Data\\Shahm\\files",
+          "target": "/photoprism/originals",
+          "read_only": true
+        },
+        {
+          "type": "bind",
+          "source": "D:\\Docker\\Volumes\\photoprism",
+          "target": "/photoprism/storage",
+          "read_only": false
+        }
+      ],
+      "ports": [
+        {
+          "target": 2342,
+          "published": "9434",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ],
+      "labels": {
+        "org.opencontainers.image.authors": "PhotoPrism UG <hello@photoprism.app>",
+        "org.opencontainers.image.created": "10/25/2026 13:26:07",
+        "org.opencontainers.image.description": "Ubuntu 26.04 LTS (Resolute Raccoon)",
+        "org.opencontainers.image.documentation": "https://docs.photoprism.app/getting-started/",
+        "org.opencontainers.image.ref.name": "photoprism",
+        "org.opencontainers.image.source": "https://github.com/photoprism/photoprism",
+        "org.opencontainers.image.title": "PhotoPrism® Plus (Ubuntu 26.04 LTS)",
+        "org.opencontainers.image.url": "photoprism/photoprism",
+        "org.opencontainers.image.vendor": "PhotoPrism UG",
+        "org.opencontainers.image.version": "26.04"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "curl -fsS http://127.0.0.1:2342/api/v1/status > /dev/null || exit 1"
+        ],
+        "interval": "30s",
+        "timeout": "10s",
+        "retries": 3,
+        "start_period": "60s"
+      },
+      "ipc": "private",
+      "logging": {
+        "driver": "local"
+      }
+    },
+    "photoprism-mariadb": {
+      "memswap_limit": "1536m",
+      "mem_limit": "768m",
+      "container_name": "photoprism-mariadb",
+      "image": "docker.io/library/mariadb:13.0",
+      "restart": "unless-stopped",
+      "networks": {
+        "homelab-network": {
+          "aliases": [
+            "photoprism-db",
+            "local-photoprism-mariadb",
+            "photoprism-mariadb"
+          ]
+        }
+      },
+      "environment": [
+        "MARIADB_PASSWORD=${MARIADB_PASSWORD:?required}",
+        "MARIADB_ROOT_PASSWORD=${MARIADB_ROOT_PASSWORD:?required}",
+        "MARIADB_AUTO_UPGRADE=1",
+        "MARIADB_INITDB_SKIP_TZINFO=1",
+        "MARIADB_DATABASE=photoprism",
+        "MARIADB_USER=photoprism",
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "GOSU_VERSION=1.19",
+        "LANG=C.UTF-8",
+        "MARIADB_VERSION=1:13.0.2+maria~ubu2604"
+      ],
+      "entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "command": [
+        "mariadbd"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "photoprism-mariadb-clean-20261116-011801",
+          "target": "/var/lib/mysql",
+          "read_only": false
+        }
+      ],
+      "labels": {
+        "org.opencontainers.image.authors": "MariaDB Community",
+        "org.opencontainers.image.base.name": "docker.io/library/ubuntu:resolute",
+        "org.opencontainers.image.created": "10/25/2026 13:26:07",
+        "org.opencontainers.image.description": "MariaDB Database for relational SQL",
+        "org.opencontainers.image.documentation": "https://hub.docker.com/_/mariadb/",
+        "org.opencontainers.image.licenses": "GPL-2.0",
+        "org.opencontainers.image.source": "https://github.com/MariaDB/mariadb-docker",
+        "org.opencontainers.image.title": "MariaDB Database",
+        "org.opencontainers.image.url": "https://github.com/MariaDB/mariadb-docker",
+        "org.opencontainers.image.vendor": "MariaDB Community",
+        "org.opencontainers.image.version": "13.0.2"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "healthcheck.sh",
+          "--connect",
+          "--innodb_initialized"
+        ],
+        "interval": "30s",
+        "timeout": "10s",
+        "retries": 3,
+        "start_period": "60s"
+      },
+      "ipc": "private",
+      "logging": {
+        "driver": "local"
+      }
+    }
+  },
+  "networks": {
+    "homelab-network": {
+      "external": true,
+      "name": "homelab-network"
+    }
+  },
+  "volumes": {
+    "photoprism-mariadb-clean-20261116-011801": {
+      "external": true,
+      "name": "photoprism-mariadb-clean-20261116-011801"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+services:
+  whisper-chunk-proxy:
+    labels:
+      wud.trigger.docker.enabled: "false"
+      wud.trigger.docker.manual.enabled: "false"
+      wud.trigger.docker.autoupdate.enabled: "false"
+      wud.trigger.dockercompose.enabled: "false"
+    image: local/whispersubs-chunk-proxy:py315-audioop-lts-0.2.2
+    container_name: local-whispersubs-chunk-proxy
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9010:8080"
+    networks:
+      homelab-network:
+        aliases:
+          - local-whispersubs-gpu-worker
+      awac-whisper-private: {}
+    environment:
+      AWAC_ADMISSION_HOST: host.docker.internal
+      AWAC_ADMISSION_PORT: "11436"
+      AWAC_ADMISSION_KEY: /run/awac/key.bin
+      UPSTREAM_HOST: whisper-subs-worker
+      UPSTREAM_PORT: "8080"
+      CHUNK_SECONDS: "120"
+      MAX_CUE_SECONDS: "15"
+    volumes:
+      - ./chunk-proxy.py:/app/proxy.py:ro
+      - ./whisper_admission.py:/app/whisper_admission.py:ro
+      - "D:/Docker/Maintenance/AWAC-Isolation-20261129-025144-699/key.bin:/run/awac/key.bin:ro"
+    command: ["python", "-u", "/app/proxy.py"]
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 2048m
+    depends_on:
+      whisper-subs-worker:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=5).read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s

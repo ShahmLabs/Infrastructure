@@ -1,0 +1,11 @@
+services:
+  wud:
+    labels:
+      wud.trigger.exclude: "docker.manual"
+    networks:
+      - default
+      - homelab-network
+
+networks:
+  homelab-network:
+    external: true

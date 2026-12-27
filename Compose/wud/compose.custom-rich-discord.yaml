@@ -1,0 +1,5 @@
+services:
+  wud:
+    environment:
+      WUD_TRIGGER_DISCORD_SUCCESS_AUTO: 'false'
+      WUD_TRIGGER_DISCORD_FAILURE_AUTO: 'false'

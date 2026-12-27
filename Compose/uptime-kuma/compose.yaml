@@ -1,0 +1,31 @@
+name: local-monitoring
+
+services:
+  uptime-kuma:
+    image: local/uptime-kuma-year-badges:2
+    build:
+      context: ./Year-Badges
+      dockerfile: Dockerfile
+    container_name: local-uptime-kuma
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:3001:3001"
+
+    volumes:
+      - D:/Docker/Volumes/uptime-kuma:/app/data
+
+    networks:
+      - monitoring
+      - rustdesk_default
+
+networks:
+  monitoring:
+    external: true
+    name: homelab-network
+  whispersubs-worker:
+    external: true
+    name: whispersubs-worker_default
+  rustdesk_default:
+    external: true
+    name: rustdesk_default

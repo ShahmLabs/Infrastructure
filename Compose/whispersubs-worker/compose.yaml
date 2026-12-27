@@ -1,0 +1,44 @@
+services:
+  whisper-subs-worker:
+    image: local/whispersubs-worker-cuda:1
+    container_name: local-whispersubs-gpu-worker
+    restart: unless-stopped
+    gpus: all
+    networks:
+      - awac-whisper-private
+    labels:
+      wud.trigger.docker.enabled: "false"
+      wud.trigger.docker.manual.enabled: "false"
+      wud.trigger.docker.autoupdate.enabled: "false"
+      wud.trigger.dockercompose.enabled: "false"
+    environment:
+      WHISPER_MODEL: large-v3-q5_0
+      WHISPER_MODEL_DIR: /models
+      WHISPER_MAX_LEN: "47"
+      WHISPER_VAD: "false"
+      WHISPER_SUPPRESS_NON_SPEECH: "true"
+      WHISPER_MAX_CONTEXT: "0"
+      WHISPER_IDLE_MINUTES: "0"
+    volumes:
+      - ./models:/models:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 12g
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 600s
+networks:
+  awac-whisper-private:
+    name: awac-whisper-private
+    internal: true
+  homelab-network:
+    external: true
+    name: homelab-network

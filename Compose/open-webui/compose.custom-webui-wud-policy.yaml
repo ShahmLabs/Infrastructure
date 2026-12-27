@@ -1,0 +1,5 @@
+services:
+  open-webui:
+    labels:
+      'wud.trigger.docker.autoupdate.enabled': 'true'
+      'wud.trigger.docker.manual.enabled': 'false'
