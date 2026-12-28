@@ -18,7 +18,7 @@ services:
       WHISPER_VAD: "false"
       WHISPER_SUPPRESS_NON_SPEECH: "true"
       WHISPER_MAX_CONTEXT: "0"
-      WHISPER_IDLE_MINUTES: "0"
+      WHISPER_IDLE_MINUTES: "5"
     volumes:
       - ./models:/models:ro
     read_only: true
