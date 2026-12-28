@@ -1,5 +1,5 @@
 {
-  "name": "unowned-services",
+  "name": "homelab-media",
   "services": {
     "audiobookshelf": {
       "container_name": "local-audiobookshelf",
