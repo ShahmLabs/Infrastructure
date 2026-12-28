@@ -8,6 +8,12 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - dockge-data:/app/data
+      - type: bind
+        source: ./cli-plugins/docker-compose-v5.7.1
+        target: /usr/local/lib/docker/cli-plugins/docker-compose
+        read_only: true
+        bind:
+          create_host_path: false
       - D:/Docker/DockgeStacks:/run/desktop/mnt/host/d/Docker/DockgeStacks
     environment:
       DOCKGE_STACKS_DIR: /run/desktop/mnt/host/d/Docker/DockgeStacks

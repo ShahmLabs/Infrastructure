@@ -6,6 +6,10 @@ Each directory under [Compose](Compose) contains a service definition, overrides
 
 Review host paths, external networks and required environment variables before running a stack. Validate the chosen configuration with `docker compose config --quiet`. Keep local environment files and generated Dockge stacks outside Git. The public snapshot excludes protected WUD overlays.
 
+## Dockge Compose plugin
+
+Dockge needs Docker Compose v5.7.1 to preserve the PostgreSQL DNS settings when it imports the database stack. Place the [Linux x86-64 plugin](https://github.com/docker/compose/releases/download/v5.7.1/docker-compose-linux-x86_64) at `Compose/dockge/cli-plugins/docker-compose-v5.7.1` on the host. Verify SHA-256 `af426722a8af5de812fcee30cc1c39f0639f5f723cbadefb25e5d4db054064cf` before starting Dockge. The container mounts the executable read-only.
+
 ## Check a stack before deployment
 
 Select the base file first and supply overlays in deployment order. For example, to validate the WhisperSubs worker with its optional chunk proxy, run this from the checkout root.
