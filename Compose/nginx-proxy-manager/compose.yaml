@@ -9,10 +9,10 @@ services:
     restart: unless-stopped
 
     ports:
-      - "192.0.2.2:80:80"
+      - "${PROXY_BIND_IP:?Set PROXY_BIND_IP}:80:80"
       - "127.0.0.1:80:80"
       - "127.0.0.1:81:81"
-      - "192.0.2.2:443:443"
+      - "${PROXY_BIND_IP:?Set PROXY_BIND_IP}:443:443"
       - "127.0.0.1:443:443"
 
     environment:

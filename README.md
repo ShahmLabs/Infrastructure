@@ -1,8 +1,8 @@
 # Infrastructure
 
-Docker Compose stacks and service configuration for the homelab, including Dashboarr and PocketRisu.
+Docker Compose stacks and service configuration for the homelab, including Dashboarr and Open WebUI.
 
-Each directory under [Compose](Compose) contains a service definition, overrides or supporting files. Start with the README for [Dashboarr](Compose/dashboarr) or [PocketRisu](Compose/pocketrisu). Other stacks include [Open WebUI](Compose/open-webui), [Uptime Kuma](Compose/uptime-kuma) and [WUD](Compose/wud).
+Each directory under [Compose](Compose) contains a service definition, overrides or supporting files. Start with the README for [Dashboarr](Compose/dashboarr). Other stacks include [Open WebUI](Compose/open-webui), [Uptime Kuma](Compose/uptime-kuma) and [WUD](Compose/wud).
 
 Review host paths, external networks and required environment variables before running a stack. Validate the chosen configuration with `docker compose config --quiet`. Keep local environment files and generated Dockge stacks outside Git. The public snapshot excludes protected WUD overlays.
 
@@ -16,3 +16,5 @@ docker compose -f compose.yaml -f compose.chunk.yaml config --quiet
 ~~~
 
 This checks the merged configuration without starting containers. Review bind mounts and the [admission policy](Compose/whispersubs-worker/whisper_admission.py) on the target machine before deploying.
+
+Configure the proxy bind address in [the proxy environment file](Compose/nginx-proxy-manager/.env.example) before running Compose. WUD keeps its Compose overlays together, with [operations](Compose/wud/operations), [checks and reporting](Compose/wud/monitoring) and [task launchers](Compose/wud/launchers) alongside them.

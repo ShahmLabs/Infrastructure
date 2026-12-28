@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$dir = $PSScriptRoot
+$dir = Split-Path -Parent $PSScriptRoot
 
 $files = @(
     'compose.yaml'
