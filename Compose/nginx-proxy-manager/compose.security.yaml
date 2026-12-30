@@ -6,6 +6,3 @@ services:
       - "127.0.0.1:81:81"
       - "${PROXY_BIND_IP:?Set PROXY_BIND_IP}:443:443"
       - "127.0.0.1:443:443"
-    networks:
-      artex-network:
-        aliases: [local-nginx-proxy-manager, nginx-proxy-manager]

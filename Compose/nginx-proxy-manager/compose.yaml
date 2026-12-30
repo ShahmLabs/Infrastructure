@@ -24,12 +24,8 @@ services:
 
     networks:
       - ai-network
-      - artex-network
 
 networks:
   ai-network:
     external: true
     name: homelab-network
-  artex-network:
-    external: true
-    name: artex_default
