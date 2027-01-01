@@ -1,6 +1,7 @@
 services:
   dashboarr-backend:
     image: ghcr.io/renzobeux/dashboarr-backend@sha256:04c8ce7b7ac215d511f594e0f7ec951ef9e76a3cb5e55bf42f3f139481a262ef
+    cpu_shares: 512
     container_name: dashboarr-backend
     restart: unless-stopped
     environment:
